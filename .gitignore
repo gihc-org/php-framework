@@ -22,3 +22,6 @@ composer.lock
 
 # Test artifacts
 data/test_*.sqlite
+
+# Container build artifacts (Podman/Docker)
+.containerignore

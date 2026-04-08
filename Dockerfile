@@ -1,0 +1,22 @@
+FROM php:8.3-apache
+
+# Install SQLite3 extension (PDO + native)
+RUN docker-php-ext-install pdo_sqlite \
+ && apt-get update \
+ && apt-get install -y --no-install-recommends libsqlite3-dev \
+ && rm -rf /var/lib/apt/lists/*
+
+# Enable mod_rewrite for front-controller routing
+RUN a2enmod rewrite
+
+# Replace default vhost with project config
+COPY docker/apache.conf /etc/apache2/sites-available/000-default.conf
+
+# Copy application files
+COPY --chown=www-data:www-data . /var/www/html
+
+# data/ must be writable so SQLite can create the database
+RUN mkdir -p /var/www/html/data \
+ && chown www-data:www-data /var/www/html/data
+
+EXPOSE 80
