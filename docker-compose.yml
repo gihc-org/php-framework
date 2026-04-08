@@ -1,6 +1,7 @@
 services:
   web:
     build: .
+    image: localhost/modulus-web:latest
     ports:
       - "8080:80"
     volumes:

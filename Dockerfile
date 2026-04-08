@@ -1,9 +1,9 @@
-FROM php:8.3-apache
+FROM docker.io/library/php:8.3-apache
 
-# Install SQLite3 extension (PDO + native)
-RUN docker-php-ext-install pdo_sqlite \
- && apt-get update \
+# Install SQLite3 extension (dev package must come before ext-install)
+RUN apt-get update \
  && apt-get install -y --no-install-recommends libsqlite3-dev \
+ && docker-php-ext-install pdo_sqlite \
  && rm -rf /var/lib/apt/lists/*
 
 # Enable mod_rewrite for front-controller routing

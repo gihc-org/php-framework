@@ -86,12 +86,14 @@ Databasen oprettes automatisk ved første request. Ingen setup kræves.
 ### Kør tests
 
 ```bash
-# Med Podman
-podman-compose run --rm web php test.php
+# Med Podman (container skal køre)
+podman exec modulus_web_1 php /var/www/html/test.php
 
 # Med PHP direkte
 php test.php
 ```
+
+> Container-navnet kan verificeres med `podman ps`.
 
 ---
 
