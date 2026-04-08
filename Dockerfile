@@ -16,7 +16,13 @@ COPY docker/apache.conf /etc/apache2/sites-available/000-default.conf
 COPY --chown=www-data:www-data . /var/www/html
 
 # data/ must be writable so SQLite can create the database
-RUN mkdir -p /var/www/html/data \
- && chown www-data:www-data /var/www/html/data
+RUN mkdir -p /var/www/html/data
+
+# Entrypoint runs as root and chowns data/ before Apache starts,
+# so bind-mounted volumes get correct permissions regardless of host UID.
+COPY docker/entrypoint.sh /entrypoint.sh
+RUN chmod +x /entrypoint.sh
 
 EXPOSE 80
+ENTRYPOINT ["/entrypoint.sh"]
+CMD ["apache2-foreground"]

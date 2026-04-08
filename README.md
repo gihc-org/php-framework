@@ -35,6 +35,7 @@ data/                      SQLite databases (created at runtime, git-ignored)
 
 docker/
   apache.conf              Apache vhost — front-controller routing
+  entrypoint.sh            Sætter data/-rettigheder før Apache starter
 
 Dockerfile                 PHP 8.3 + Apache image
 docker-compose.yml         Podman/Docker Compose config
@@ -65,6 +66,7 @@ podman-compose down
 ```
 
 SQLite-databasen gemmes i `./data/` og overlever container-genstarter.
+Rettigheder på `data/` sættes automatisk af `docker/entrypoint.sh` ved opstart — ingen manuel `chown` nødvendig.
 
 **Efter kodeændringer** skal imaget genbygges:
 
