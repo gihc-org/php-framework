@@ -41,25 +41,55 @@ test.php                   Test suite (run with: php test.php)
 
 ## How to Run
 
-**Requirements:** PHP 8.1+ with SQLite3 extension (enabled by default).
+### With Podman (anbefalet)
+
+**Requirements:** `podman`, `podman-docker`, `podman-compose`
 
 ```bash
+# Byg image og start container
+podman-compose up --build
+
+# Eller i baggrunden
+podman-compose up -d --build
+
+# Se logs
+podman-compose logs -f
+
+# Stop
+podman-compose down
+```
+
+SQLite-databasen gemmes i `./data/` og overlever container-genstarter.
+
+### Med PHP direkte
+
+**Requirements:** PHP 8.1+ med SQLite3-extension.
+
+```bash
+# Ubuntu 24.04
+sudo add-apt-repository ppa:ondrej/php
+sudo apt install php8.3-cli php8.3-sqlite3
+
 php -S localhost:8080
 ```
 
-Then visit:
+### Sider
 
-| URL                              | Page                       |
-|----------------------------------|----------------------------|
-| `http://localhost:8080/`         | Adam's homepage            |
-| `http://localhost:8080/blog`     | Blog post list             |
-| `http://localhost:8080/blog/on-constraints` | Single post   |
+| URL                                         | Side              |
+|---------------------------------------------|-------------------|
+| `http://localhost:8080/`                    | Adams hjemmeside  |
+| `http://localhost:8080/blog`                | Blogindlæg-liste  |
+| `http://localhost:8080/blog/on-constraints` | Enkelt indlæg     |
 
-The SQLite database is created automatically on first request. No setup required.
+Databasen oprettes automatisk ved første request. Ingen setup kræves.
 
-**Run tests:**
+### Kør tests
 
 ```bash
+# Med Podman
+podman-compose run --rm web php test.php
+
+# Med PHP direkte
 php test.php
 ```
 
