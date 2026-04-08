@@ -7,19 +7,20 @@ namespace Modolus;
  * Bootstrap and orchestration. The single point of assembly for a request.
  *
  * LIFECYCLE (per request):
- *   1. Autoloader registered (maps Modolus\ and App\ namespaces to filesystem)
- *   2. All module.php files loaded → Declarations registered in Registry
- *   3. Fresh SignalBus created; all module listeners bound to it
- *   4. Signal resolved against registered routes via Resolver
- *   5. 404 returned if no match
- *   6. Winning module's stages retrieved from Registry → Pipeline built
- *   7. 'pipeline.before' emitted on Bus
- *   8. Pipeline runs: stages transform Signal, may emit Bus events, open DB, etc.
- *   9. 'pipeline.after' emitted with final Signal
- *  10. Bus deferred queue flushed (simulated async callbacks)
- *  11. If Signal has 'template' attribute: Lexer → Parser → Renderer → output
- *  12. If Signal has 'raw_output' attribute: output directly
- *  13. HTTP status set from 'http.status' attribute (default 200)
+ *   1. All module.php files loaded → Declarations registered in Registry
+ *   2. Fresh SignalBus created; all module listeners bound to it
+ *   3. Signal resolved against registered routes via Resolver
+ *   4. 404 returned if no match
+ *   5. Winning module's stages retrieved from Registry → Pipeline built
+ *   6. 'pipeline.before' emitted on Bus
+ *   7. Pipeline runs: stages transform Signal, may emit Bus events, open DB, etc.
+ *   8. 'pipeline.after' emitted with final Signal
+ *   9. Bus deferred queue flushed (simulated async callbacks)
+ *  10. If Signal has 'template' attribute: Lexer → Parser → Renderer → output
+ *  11. If Signal has 'raw_output' attribute: output directly
+ *  12. HTTP status set from 'http.status' attribute (default 200)
+ *
+ * Requires modolus/autoload.php to be included before instantiation.
  *
  * No state is held between requests. Every object is created fresh.
  */
@@ -32,7 +33,6 @@ final class Kernel
     {
         $this->frameworkRoot = $projectRoot . '/modolus';
         $this->appRoot       = $projectRoot . '/app';
-        $this->registerAutoloader($projectRoot);
     }
 
     public function handle(Signal $signal): void
@@ -111,23 +111,6 @@ final class Kernel
         if ($rawOutput !== null) {
             echo $rawOutput;
         }
-    }
-
-    private function registerAutoloader(string $root): void
-    {
-        spl_autoload_register(function (string $class) use ($root): void {
-            if (str_starts_with($class, 'Modolus\\')) {
-                $rel  = str_replace('\\', '/', substr($class, 8));
-                $file = $root . '/modolus/' . $rel . '.php';
-                if (file_exists($file)) require_once $file;
-                return;
-            }
-            if (str_starts_with($class, 'App\\')) {
-                $rel  = str_replace('\\', '/', substr($class, 4));
-                $file = $root . '/app/' . $rel . '.php';
-                if (file_exists($file)) require_once $file;
-            }
-        });
     }
 
     private function notFoundPage(string $path): string

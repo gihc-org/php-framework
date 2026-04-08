@@ -10,7 +10,7 @@ declare(strict_types=1);
  * Includes one initially-failing test case with documented fix.
  */
 
-require_once __DIR__ . '/modolus/Kernel.php'; // bootstraps autoloader
+require_once __DIR__ . '/modolus/autoload.php';
 
 use Modolus\Signal;
 use Modolus\SignalBus;
