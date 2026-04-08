@@ -33,6 +33,11 @@ app/
 
 data/                      SQLite databases (created at runtime, git-ignored)
 
+docker/
+  apache.conf              Apache vhost — front-controller routing
+
+Dockerfile                 PHP 8.3 + Apache image
+docker-compose.yml         Podman/Docker Compose config
 index.php                  Single entry point
 test.php                   Test suite (run with: php test.php)
 ```
@@ -60,6 +65,13 @@ podman-compose down
 ```
 
 SQLite-databasen gemmes i `./data/` og overlever container-genstarter.
+
+**Efter kodeændringer** skal imaget genbygges:
+
+```bash
+podman-compose down
+podman-compose up --build -d
+```
 
 ### Med PHP direkte
 

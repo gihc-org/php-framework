@@ -182,7 +182,7 @@ test('deferred callables run on flush, not during emit', function () {
     $bus     = new SignalBus();
     $ranDuring = false;
     $ranAfter  = false;
-    $bus->on('event', function ($p) use ($bus, &$ranDuring): void {
+    $bus->on('event', function ($p) use ($bus, &$ranDuring, &$ranAfter): void {
         $bus->defer(function () use (&$ranAfter) { $ranAfter = true; });
         $ranDuring = true;
     });
