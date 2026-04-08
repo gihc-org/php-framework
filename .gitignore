@@ -1,0 +1,24 @@
+# SQLite databases (auto-created at runtime)
+data/*.sqlite
+data/*.sqlite-wal
+data/*.sqlite-shm
+
+# Keep the data directory itself
+!data/.gitkeep
+
+# PHP opcache / compiled files
+*.cache
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+
+# PHP dependency managers (none used, but in case they're added)
+vendor/
+composer.lock
+
+# Test artifacts
+data/test_*.sqlite
